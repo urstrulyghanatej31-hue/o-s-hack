@@ -1,0 +1,190 @@
+:root {
+  color-scheme: dark;
+  --bg: #111318;
+  --panel: #1c222b;
+  --panel-strong: #242c37;
+  --grid: #2e3845;
+  --snake: #63d297;
+  --snake-head: #8af0b5;
+  --food: #ff6b6b;
+  --text: #f4f7fb;
+  --muted: #9aa8b8;
+  --accent: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at top left, rgba(99, 210, 151, 0.16), transparent 34rem),
+    linear-gradient(135deg, #111318, #171b22 56%, #101217);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.shell {
+  width: min(94vw, 560px);
+  display: grid;
+  gap: 16px;
+}
+
+.game-panel {
+  position: relative;
+  padding: 16px;
+  background: color-mix(in srgb, var(--panel) 92%, black);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+}
+
+.hud {
+  min-height: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.hud div {
+  display: grid;
+  gap: 2px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+}
+
+.hud strong {
+  font-size: clamp(1.25rem, 4vw, 1.7rem);
+  line-height: 1;
+}
+
+#restart,
+.mobile-controls button {
+  min-width: 48px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: var(--panel-strong);
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+#restart {
+  padding: 0 16px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+#restart:hover,
+.mobile-controls button:hover {
+  background: #303a48;
+  transform: translateY(-1px);
+}
+
+#board {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 8px;
+  background: #141920;
+  image-rendering: pixelated;
+}
+
+.message {
+  position: absolute;
+  inset: 78px 16px 16px;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: rgba(17, 19, 24, 0.78);
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.message.hidden {
+  opacity: 0;
+}
+
+.message h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 10vw, 4.6rem);
+  line-height: 0.95;
+}
+
+.message p {
+  max-width: 20rem;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.mobile-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  justify-content: center;
+  gap: 8px;
+}
+
+.mobile-controls button {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+[data-dir="up"] {
+  grid-area: up;
+}
+
+[data-dir="left"] {
+  grid-area: left;
+}
+
+[data-dir="down"] {
+  grid-area: down;
+}
+
+[data-dir="right"] {
+  grid-area: right;
+}
+
+@media (min-width: 760px) {
+  .mobile-controls {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .game-panel {
+    padding: 12px;
+  }
+
+  .hud {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #restart {
+    grid-column: 1 / -1;
+  }
+
+  .message {
+    inset: 124px 12px 12px;
+  }
+}
